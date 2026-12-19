@@ -24,3 +24,10 @@ test("no em dashes and no personal paths in tracked text files", () => {
     assert.ok(!/[A-Za-z]:[\\/]Users[\\/]/.test(t) || f.endsWith("repo.test.js"), "personal path in " + f);
   }
 });
+
+test("main canvas is exposed to screen readers as an image", () => {
+  const html = fs.readFileSync(path.join(root, "docs", "index.html"), "utf8");
+  assert.match(html, /<canvas id="gl" role="img" aria-label="[^"]+"/);
+  const app = fs.readFileSync(path.join(root, "docs", "js", "app.js"), "utf8");
+  assert.match(app, /\$\("gl"\)\.setAttribute\("aria-label"/);
+});

@@ -79,6 +79,7 @@ function setSelection(i, { card = true, zoom = false } = {}) {
   }
   computeVisTargets(); computeFlags();
   if (i < 0 || !card) $("card").classList.add("hidden"); else renderCard(i);
+  $("gl").setAttribute("aria-label", "Point cloud of human anatomy" + (i >= 0 ? ", selected: " + d.name[i] : ""));
   refreshPathStatus();
   if (i >= 0 && zoom) {
     const c = getLayout(st.view).centers;
