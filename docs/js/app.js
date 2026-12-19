@@ -283,10 +283,13 @@ function buildUI() {
     results.innerHTML = "";
     hits.forEach((i, k) => {
       const li = document.createElement("li"); li.className = k === hi ? "sel" : "";
+      li.id = "hit-" + k; li.setAttribute("role", "option"); li.setAttribute("aria-selected", String(k === hi));
       const a = document.createElement("span"); a.textContent = d.name[i];
       const b = document.createElement("small"); b.textContent = KIND_NAMES[d.kind[i]].replace(/s$/, "").toLowerCase() + " · " + d.regions[d.region[i]];
       li.append(a, b); li.onclick = () => choose(i); results.append(li);
     });
+    search.setAttribute("aria-expanded", String(hits.length > 0));
+    if (hits.length) search.setAttribute("aria-activedescendant", "hit-" + hi); else search.removeAttribute("aria-activedescendant");
   };
   const choose = (i) => { userTouch(); search.value = d.name[i]; hits = []; renderHits(); setSelection(i, { zoom: true }); if (mobileQ.matches) setCollapsed(true); };
   search.addEventListener("input", () => { userTouch(); hits = searchNodes(d, search.value, 7); hi = 0; renderHits(); });

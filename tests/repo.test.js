@@ -31,3 +31,12 @@ test("main canvas is exposed to screen readers as an image", () => {
   const app = fs.readFileSync(path.join(root, "docs", "js", "app.js"), "utf8");
   assert.match(app, /\$\("gl"\)\.setAttribute\("aria-label"/);
 });
+
+test("search box is an ARIA combobox over a listbox of options", () => {
+  const html = fs.readFileSync(path.join(root, "docs", "index.html"), "utf8");
+  assert.match(html, /id="search"[^>]*role="combobox"[^>]*aria-controls="results"/);
+  assert.match(html, /<ul id="results"[^>]*role="listbox"/);
+  const app = fs.readFileSync(path.join(root, "docs", "js", "app.js"), "utf8");
+  assert.match(app, /setAttribute\("role", "option"\)/);
+  assert.match(app, /aria-activedescendant/);
+});
