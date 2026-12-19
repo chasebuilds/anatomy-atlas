@@ -1,0 +1,12 @@
+{
+  "name": "anatomy-atlas",
+  "version": "0.1.0",
+  "description": "An interactive point-cloud atlas of human bones, skeletal muscles and nerves.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test",
+    "serve": "python -m http.server 8080 --directory docs"
+  },
+  "license": "MIT"
+}

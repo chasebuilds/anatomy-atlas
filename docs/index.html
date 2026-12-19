@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anatomy Atlas | Human bones, muscles and nerves</title>
+<meta name="description" content="Explore a schematic library of human bones, skeletal muscles and nerves as a point cloud with six interactive views.">
+<meta name="theme-color" content="#0b0a14">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="bg"></div>
+<canvas id="gl" aria-label="Point cloud of human anatomy"></canvas>
+<canvas id="overlay" aria-hidden="true"></canvas>
+<div id="tip" class="glass" role="tooltip"></div>
+<div id="loading">Assembling the body...</div>
+
+<aside id="panel" class="glass collapsed" aria-label="Controls">
+  <button id="handle" class="handle" aria-label="Expand or collapse controls" aria-expanded="false"></button>
+  <header class="top">
+    <div>
+      <h1>Anatomy Atlas</h1>
+      <p id="sub">Loading</p>
+    </div>
+    <button id="theme" class="pill icon" aria-label="Toggle light or dark theme" title="Toggle theme">&#9680;</button>
+  </header>
+  <section>
+    <h2>View</h2>
+    <div id="views" class="pills views" role="group"></div>
+    <p id="hint" class="muted"></p>
+  </section>
+  <p id="path-status" class="muted" role="status" hidden></p>
+  <section>
+    <h2>Search</h2>
+    <input id="search" type="search" placeholder="Femur, biceps, median nerve..." autocomplete="off" spellcheck="false" aria-label="Search structures">
+    <ul id="results" class="results"></ul>
+  </section>
+  <section>
+    <h2>Color by</h2>
+    <div id="colors" class="pills" role="group"></div>
+    <div id="colorkey" class="colorkey"></div>
+  </section>
+  <section>
+    <h2>Systems <button id="allsys" class="link">show all</button></h2>
+    <div id="legend" class="legend"></div>
+  </section>
+  <section>
+    <h2>Regions <button id="allreg" class="link">show all</button></h2>
+    <div id="regions" class="legend"></div>
+  </section>
+  <section class="row">
+    <button id="tour" class="pill">Auto-tour: on</button>
+    <button id="share" class="pill">Copy link</button>
+  </section>
+  <footer>
+    Educational only, not medical advice. Structure names and relations come from
+    <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a> (CC0), supplemented by hand-entered structures and connections. Some nerve connections are inferred from names or regions.
+    The figure is schematic and coverage is partial.
+  </footer>
+</aside>
+
+<div id="card" class="glass hidden" role="dialog" aria-label="Structure details">
+  <button id="cardclose" class="pill icon" aria-label="Close">&times;</button>
+  <h3 id="cname"></h3>
+  <p id="cmeta" class="muted"></p>
+  <div id="cdetail"></div>
+  <div class="row"><button id="ctrace" class="pill primary">Trace nerve path</button><a id="cwd" class="pill" target="_blank" rel="noopener">Wikidata</a></div>
+</div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
