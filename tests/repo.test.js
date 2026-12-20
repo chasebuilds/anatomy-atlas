@@ -40,3 +40,11 @@ test("search box is an ARIA combobox over a listbox of options", () => {
   assert.match(app, /setAttribute\("role", "option"\)/);
   assert.match(app, /aria-activedescendant/);
 });
+
+test("card keeps keyboard focus when its links rebuild it or it closes", () => {
+  const html = fs.readFileSync(path.join(root, "docs", "index.html"), "utf8");
+  assert.match(html, /<h3 id="cname" tabindex="-1">/);
+  const app = fs.readFileSync(path.join(root, "docs", "js", "app.js"), "utf8");
+  assert.match(app, /\$\("cname"\)\.focus\(/);
+  assert.match(app, /cardclose"\)\.onclick = \(\) => \{[^}]*\$\("search"\)\.focus\(/);
+});

@@ -166,7 +166,7 @@ function renderCard(i) {
     const wrap = document.createElement("div"); wrap.className = "refs";
     for (const j of l.slice(0, max)) {
       const b = document.createElement("button"); b.className = "ref"; b.textContent = d.name[j];
-      b.onclick = () => { userTouch(); setSelection(j, { zoom: true }); };
+      b.onclick = () => { userTouch(); setSelection(j, { zoom: true }); $("cname").focus({ preventScroll: true }); };
       wrap.append(b);
     }
     if (l.length > max) { const m = document.createElement("span"); m.className = "muted"; m.textContent = "+" + (l.length - max) + " more"; wrap.append(m); }
@@ -268,7 +268,7 @@ function buildUI() {
     try { await navigator.clipboard.writeText(location.href); $("share").textContent = "Copied"; } catch { $("share").textContent = "Copy from the address bar"; }
     setTimeout(() => ($("share").textContent = "Copy link"), 1800);
   };
-  $("cardclose").onclick = () => setSelection(-1);
+  $("cardclose").onclick = () => { setSelection(-1); $("search").focus({ preventScroll: true }); };
   const setCollapsed = (collapsed) => {
     $("panel").classList.toggle("collapsed", collapsed);
     $("handle").setAttribute("aria-expanded", String(!collapsed));
