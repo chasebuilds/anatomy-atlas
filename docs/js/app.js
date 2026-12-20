@@ -477,7 +477,17 @@ async function main() {
   bindPointer();
   addEventListener("resize", resize);
   mobileQ.addEventListener("change", resize);
-  addEventListener("hashchange", () => { if (writing) return; const n = parseHash(location.hash); if (n.view !== st.view) setView(n.view); if (n.color !== st.color) setColorMode(n.color); });
+  addEventListener("hashchange", () => {
+    if (writing) return;
+    const n = parseHash(location.hash);
+    st.hideKinds = new Set(n.hide); st.hideRegions = new Set(n.hideRegions); syncLegend();
+    if (n.color !== st.color) setColorMode(n.color);
+    if (n.view !== st.view) setView(n.view); else computeVisTargets();
+    $("search").value = n.q;
+    const i = n.p ? indexOfId(d, n.p) : -1;
+    if (i >= 0) setSelection(i, { zoom: true });
+    else { const h = n.q ? searchNodes(d, n.q, 1) : []; setSelection(h.length ? h[0] : -1); }
+  });
   $("loading").classList.add("done");
   if (st.sel >= 0) renderCard(st.sel);
   else if (S.q) { $("search").value = S.q; const h = searchNodes(d, S.q, 1); if (h.length) setSelection(h[0]); }
