@@ -48,3 +48,10 @@ test("card keeps keyboard focus when its links rebuild it or it closes", () => {
   assert.match(app, /\$\("cname"\)\.focus\(/);
   assert.match(app, /cardclose"\)\.onclick = \(\) => \{[^}]*\$\("search"\)\.focus\(/);
 });
+
+test("slash key jumps to the search box and says so", () => {
+  const html = fs.readFileSync(path.join(root, "docs", "index.html"), "utf8");
+  assert.match(html, /id="search"[^>]*aria-keyshortcuts="\/"/);
+  const app = fs.readFileSync(path.join(root, "docs", "js", "app.js"), "utf8");
+  assert.match(app, /e\.key === "\/"\) \{ e\.preventDefault\(\); \$\("search"\)\.focus\(\)/);
+});

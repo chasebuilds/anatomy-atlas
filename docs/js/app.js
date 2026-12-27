@@ -369,6 +369,7 @@ function bindPointer() {
     else if (e.key === "ArrowLeft") { setView(VIEW_NAMES[(n + VIEW_NAMES.length - 1) % VIEW_NAMES.length]); persist(); }
     else if (e.key === "Escape") setSelection(-1);
     else if (e.key === "0") fitCamera();
+    else if (e.key === "/") { e.preventDefault(); $("search").focus(); $("search").select(); }
   });
 }
 function zoomAt(px, py, k) {
